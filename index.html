@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT/ACT 12-Week Study Schedule | Ace Your Test Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1E3A5F;
+  --accent: #F59E0B;
+  --accent-dark: #D97706;
+  --ink: #1F2937;
+  --muted: #6B7280;
+  --bg: #F8FAFC;
+  --white: #FFFFFF;
+  --border: #E5E7EB;
+  --success: #059669;
+  --danger: #DC2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  background: var(--bg);
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; height: auto; }
+
+/* Nav */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.logo {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--primary); }
+.nav-cta {
+  background: var(--accent);
+  color: var(--ink);
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--accent-dark); }
+
+/* Hero */
+.hero {
+  padding: 140px 24px 80px;
+  background: linear-gradient(135deg, var(--primary) 0%, #0F1F2E 100%);
+  color: var(--white);
+  text-align: center;
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(245,158,11,0.2);
+  color: var(--accent);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  letter-spacing: 0.05em;
+}
+.hero h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-subtitle {
+  font-size: 18px;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto 32px;
+  line-height: 1.7;
+}
+.hero-cta {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--ink);
+  padding: 16px 40px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform 0.2s, background 0.2s;
+  margin-bottom: 16px;
+}
+.hero-cta:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.hero-note {
+  font-size: 13px;
+  opacity: 0.7;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 64px;
+  flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat .num { font-size: 36px; font-weight: 800; color: var(--accent); }
+.hero-stat .lbl { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+
+/* Problem */
+.problems { padding: 80px 24px; background: var(--white); }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+.section-title { font-size: clamp(28px, 4vw, 36px); font-weight: 800; text-align: center; margin-bottom: 16px; }
+.section-subtitle { text-align: center; color: var(--muted); font-size: 16px; max-width: 600px; margin: 0 auto 48px; }
+.problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.problem-card { background: #FEF2F2; border: 1px solid #FECACA; border-radius: 12px; padding: 24px; }
+.problem-icon { width: 48px; height: 48px; background: var(--danger); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: white; font-size: 20px; }
+.problem-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.problem-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.solution-note { text-align: center; margin-top: 48px; padding: 24px; background: #ECFDF5; border-radius: 12px; border: 1px solid #A7F3D0; }
+.solution-note h3 { font-size: 18px; font-weight: 700; color: var(--success); margin-bottom: 8px; }
+.solution-note p { color: var(--ink); font-size: 15px; }
+
+/* Inside */
+.inside { padding: 80px 24px; background: var(--bg); }
+.inside-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 40px; }
+.inside-card { background: var(--white); border-radius: 12px; padding: 24px; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; }
+.inside-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+.inside-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), #2563EB); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: white; font-size: 18px; }
+.inside-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.inside-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.bonus-bar { background: linear-gradient(90deg, var(--accent), #FBBF24); border-radius: 10px; padding: 20px 24px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.bonus-bar span { font-weight: 700; font-size: 15px; color: var(--ink); }
+
+/* Pricing - 3 Tiers */
+.pricing { padding: 80px 24px; background: var(--white); }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; align-items: start; }
+.price-card { background: var(--bg); border: 2px solid var(--border); border-radius: 16px; padding: 28px; position: relative; transition: transform 0.2s; }
+.price-card:hover { transform: translateY(-4px); }
+.price-card.featured { border-color: var(--accent); box-shadow: 0 8px 32px rgba(245,158,11,0.2); }
+.price-card.ultimate { border-color: #7C3AED; box-shadow: 0 8px 32px rgba(124,58,237,0.15); }
+.price-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--ink); padding: 4px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.price-badge.purple { background: #7C3AED; color: white; }
+.price-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.price-card .price { font-size: 36px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+.price-card .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+.price-card .price-desc { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+.price-features { list-style: none; margin-bottom: 24px; }
+.price-features li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; display: flex; align-items: center; gap: 10px; }
+.price-features li:last-child { border-bottom: none; }
+.price-features .check { color: var(--success); font-weight: 700; }
+.price-features .x { color: var(--muted); }
+.price-cta { display: block; text-align: center; padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; transition: background 0.2s, transform 0.2s; }
+.price-cta.primary { background: var(--primary); color: var(--white); }
+.price-cta.primary:hover { background: #0F1F2E; transform: translateY(-2px); }
+.price-cta.secondary { background: var(--white); color: var(--primary); border: 2px solid var(--primary); }
+.price-cta.secondary:hover { background: var(--primary); color: var(--white); }
+.price-cta.purple { background: #7C3AED; color: var(--white); }
+.price-cta.purple:hover { background: #6D28D9; transform: translateY(-2px); }
+.price-note { text-align: center; margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* Comparison Table */
+.compare { padding: 60px 24px; background: var(--bg); }
+.compare-table { max-width: 800px; margin: 0 auto; overflow-x: auto; }
+.compare-table table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 12px; overflow: hidden; }
+.compare-table th { background: var(--primary); color: white; padding: 14px 16px; text-align: left; font-weight: 600; font-size: 13px; }
+.compare-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:nth-child(even) { background: #F9FAFB; }
+
+/* FAQ */
+.faq { padding: 80px 24px; background: var(--white); }
+.faq-list { max-width: 700px; margin: 0 auto; }
+.faq-item { background: var(--bg); border-radius: 12px; margin-bottom: 12px; overflow: hidden; border: 1px solid var(--border); }
+.faq-question { padding: 18px 24px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.faq-question:hover { background: #F3F4F6; }
+.faq-question .icon { font-size: 20px; transition: transform 0.3s; }
+.faq-item.open .faq-question .icon { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.faq-item.open .faq-answer { max-height: 300px; }
+.faq-answer-inner { padding: 0 24px 18px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* Final CTA */
+.final-cta { padding: 80px 24px; background: linear-gradient(135deg, var(--primary) 0%, #0F1F2E 100%); color: var(--white); text-align: center; }
+.final-cta h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin-bottom: 16px; }
+.final-cta p { font-size: 16px; opacity: 0.9; max-width: 500px; margin: 0 auto 32px; }
+.final-cta .btn { display: inline-block; background: var(--accent); color: var(--ink); padding: 16px 48px; border-radius: 10px; font-weight: 700; font-size: 16px; transition: transform 0.2s, background 0.2s; }
+.final-cta .btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.delivery-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 20px; font-size: 13px; margin-top: 24px; }
+
+/* Footer */
+footer { padding: 40px 24px; background: var(--ink); color: rgba(255,255,255,0.6); text-align: center; font-size: 13px; }
+footer a { color: rgba(255,255,255,0.8); }
+footer a:hover { color: var(--white); }
+
+@media (max-width: 900px) {
+  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+  .price-card.featured, .price-card.ultimate { order: -1; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero-stats { gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">SAT/ACT Prep</div>
+    <ul class="nav-links">
+      <li><a href="#problems">Why This Works</a></li>
+      <li><a href="#inside">What's Inside</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#pricing" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Academic Excellence Series</div>
+  <h1>12-Week SAT/ACT Study Schedule That Actually Works</h1>
+  <p class="hero-subtitle">Stop guessing where to start. Get a day-by-day prep plan with proven strategies, practice tests, and expert tips to maximize your test scores.</p>
+  <a href="#pricing" class="hero-cta">Start Your Prep Today</a>
+  <p class="hero-note">Instant download - Lifetime access - No subscription</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">12</div><div class="lbl">Weeks</div></div>
+    <div class="hero-stat"><div class="num">84</div><div class="lbl">Daily Lessons</div></div>
+    <div class="hero-stat"><div class="num">200+</div><div class="lbl">Hours Practice</div></div>
+    <div class="hero-stat"><div class="num">3</div><div class="lbl">Practice Tests</div></div>
+  </div>
+</section>
+
+<section class="problems" id="problems">
+  <div class="section-inner">
+    <h2 class="section-title">Most Students Fail Test Prep Because They...</h2>
+    <p class="section-subtitle">Traditional study methods leave you overwhelmed, unfocused, and guessing. It's time for a better approach.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">X</div>
+        <h3>Don't Know Where to Start</h3>
+        <p>Between Khan Academy, prep books, and online resources, it's easy to get lost. You waste time deciding what to study instead of actually studying.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">X</div>
+        <h3>Study Randomly</h3>
+        <p>Jumping between topics without a clear plan leads to gaps in knowledge. You might ace one section while neglecting others that cost you points.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">X</div>
+        <h3>Run Out of Time</h3>
+        <p>Most students cram at the last minute, leading to test anxiety and lower scores. Without structure, there's no accountability or progress tracking.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">X</div>
+        <h3>Use Outdated Materials</h3>
+        <p>Generic study guides don't reflect current test formats. You might be practicing the wrong question types or missing critical strategies.</p>
+      </div>
+    </div>
+    <div class="solution-note">
+      <h3>There's a Better Way</h3>
+      <p>Our 12-week schedule provides a clear roadmap with daily assignments, proven strategies, and built-in practice tests--so you can focus on learning, not planning.</p>
+    </div>
+  </div>
+</section>
+
+<section class="inside" id="inside">
+  <div class="section-inner">
+    <h2 class="section-title">Everything You Need to Succeed</h2>
+    <p class="section-subtitle">A complete system designed for systematic, effective test preparation.</p>
+    <div class="inside-grid">
+      <div class="inside-card">
+        <div class="inside-icon">12</div>
+        <h3>12-Week Day-by-Day Schedule</h3>
+        <p>Clear daily assignments with specific topics, practice problems, and time allocations for every day.</p>
+      </div>
+      <div class="inside-card">
+        <div class="inside-icon">3</div>
+        <h3>3-Phase Learning System</h3>
+        <p>Foundation - Skill Building - Practice and Review. Structured progression ensures mastery.</p>
+      </div>
+      <div class="inside-card">
+        <div class="inside-icon">3</div>
+        <h3>3 Full Practice Tests</h3>
+        <p>Scheduled at key intervals to track progress, identify weak spots, and build test stamina.</p>
+      </div>
+      <div class="inside-card">
+        <div class="inside-icon">+</div>
+        <h3>Proven Test Strategies</h3>
+        <p>Learn process of elimination, back-solving, plug-in methods, and time management techniques.</p>
+      </div>
+      <div class="inside-card">
+        <div class="inside-icon">=</div>
+        <h3>Formula Reference Sheet</h3>
+        <p>Quick-access math formulas for all SAT/ACT problem types. Never draw a blank again.</p>
+      </div>
+      <div class="inside-card">
+        <div class="inside-icon">*</div>
+        <h3>Curated Resource List</h3>
+        <p>Hand-picked links to Khan Academy, College Board, and official ACT practice materials.</p>
+      </div>
+    </div>
+    <div class="bonus-bar">
+      <span>Bonus:</span>
+      <span>Test Day Checklist and Mental Prep Guide included FREE</span>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="section-inner">
+    <h2 class="section-title">Choose Your Plan</h2>
+    <p class="section-subtitle">Two tiers designed to match your study needs and budget.</p>
+    <div class="pricing-grid">
+      <!-- Tier 1: Starter -->
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="price">$19 <span>/one-time</span></div>
+        <p class="price-desc">Essential study guide for self-motivated students</p>
+        <ul class="price-features">
+          <li><span class="check">-</span> 12-Week Study Schedule PDF</li>
+          <li><span class="check">-</span> 3-Phase Learning System</li>
+          <li><span class="check">-</span> Formula Reference Sheet</li>
+          <li><span class="check">-</span> Resource List (6 resources)</li>
+          <li><span class="check">-</span> Test Day Checklist</li>
+          <li><span class="check">-</span> Email support</li>
+          <li><span class="x">-</span> Editable format</li>
+          <li><span class="x">-</span> Progress tracker</li>
+          <li><span class="x">-</span> Bonus vocabulary</li>
+        </ul>
+        <a href="#" class="price-cta secondary">Get Started</a>
+      </div>
+
+      <!-- Tier 2: Premium (Featured) -->
+      <div class="price-card featured">
+        <div class="price-badge">Most Popular</div>
+        <h3>Premium</h3>
+        <div class="price">$39 <span>/one-time</span></div>
+        <p class="price-desc">Complete toolkit for serious prep</p>
+        <ul class="price-features">
+          <li><span class="check">-</span> 12-Week Study Schedule PDF</li>
+          <li><span class="check">-</span> 3-Phase Learning System</li>
+          <li><span class="check">-</span> Formula Reference Sheet</li>
+          <li><span class="check">-</span> Resource List (6 resources)</li>
+          <li><span class="check">-</span> Test Day Checklist</li>
+          <li><span class="check">-</span> Priority email support</li>
+          <li><span class="check">-</span> <strong>Editable Excel version</strong></li>
+          <li><span class="check">-</span> <strong>Weekly progress tracker</strong></li>
+          <li><span class="check">-</span> <strong>500-word vocabulary list</strong></li>
+        </ul>
+        <a href="#" class="price-cta primary">Get Premium Access</a>
+      </div>
+    </div>
+    <p class="price-note">
+      <span>!</span> Secure payment - Instant delivery - 30-day money-back guarantee
+    </p>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="section-inner">
+    <h2 class="section-title">Compare Plans</h2>
+    <p class="section-subtitle">See exactly what's included in each tier.</p>
+    <div class="compare-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Starter $19</th>
+            <th>Premium $39</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>12-Week PDF Schedule</td><td>-</td><td>-</td></tr>
+          <tr><td>3-Phase Learning System</td><td>-</td><td>-</td></tr>
+          <tr><td>Formula Reference Sheet</td><td>-</td><td>-</td></tr>
+          <tr><td>Resource List</td><td>-</td><td>-</td></tr>
+          <tr><td>Test Day Checklist</td><td>-</td><td>-</td></tr>
+          <tr><td>Editable Excel Version</td><td>-</td><td>-</td></tr>
+          <tr><td>Weekly Progress Tracker</td><td>-</td><td>-</td></tr>
+          <tr><td>Vocabulary List</td><td>-</td><td>500 words</td></tr>
+          <tr><td>Email Support</td><td>Standard</td><td>Priority</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-subtitle">Got questions? We've got answers.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">When will I receive the download?<span class="icon">+</span></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Immediately after purchase, you'll receive an email with download links. Start studying right away.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Is this for SAT, ACT, or both?<span class="icon">+</span></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Both! The schedule works for either test. Core strategies apply to both, and we've included notes on differences so you can adapt the plan to your specific test.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How much time should I dedicate each week?<span class="icon">+</span></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Plan for 15-20 hours per week, about 2-3 hours per day. This includes practice problems, reviewing mistakes, and reading assignments.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I upgrade between tiers later?<span class="icon">+</span></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes! If you start with Starter or Premium, you can upgrade to a higher tier at any time. Just contact us and we'll apply your original purchase toward the upgrade.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Is there a refund policy?<span class="icon">+</span></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes! We offer a 30-day money-back guarantee. If you're not satisfied with the study schedule, contact us for a full refund--no questions asked.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <h2>Ready to Ace Your SAT or ACT?</h2>
+  <p>Join thousands of students who improved their scores with structured, systematic prep.</p>
+  <a href="#pricing" class="btn">Choose Your Plan</a>
+  <div class="delivery-badge"><span>*</span> Instant Digital Delivery</div>
+</section>
+
+<footer>
+  <p>2026 SAT/ACT Prep Series. All rights reserved.</p>
+  <p style="margin-top: 8px;"><a href="#">Terms of Service</a> | <a href="#">Privacy Policy</a> | <a href="#">Contact</a></p>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+</body>
+</html>

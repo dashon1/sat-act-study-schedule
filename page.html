@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SAT/ACT 12-Week Study Schedule</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+:root {
+  --accent: #2C4A7C;
+  --ink: #1A1A2E;
+  --muted: #6B7280;
+  --rule: #E5E7EB;
+  --paper: #FAFAF7;
+  --highlight: #FEF3C7;
+  --success: #059669;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+@media screen {
+  html { background: #d0d0d0; }
+  body { margin: 0; padding: 20px 0; }
+  body > section {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 20px;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+}
+
+/* Cover Page */
+.cover {
+  background: linear-gradient(135deg, #2C4A7C 0%, #1E3A5F 100%);
+  color: #fff;
+  padding: 0;
+  height: 268mm;
+  position: relative;
+  page-break-after: always;
+}
+.cover-inner {
+  padding: 40mm 20mm;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cover h1 {
+  font-size: 42pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 30px 0 15px;
+  letter-spacing: -0.02em;
+}
+.cover-subtitle {
+  font-size: 16pt;
+  line-height: 1.5;
+  opacity: 0.9;
+  max-width: 150mm;
+}
+.cover-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.cover-stats {
+  display: flex;
+  gap: 40px;
+}
+.cover-stat {
+  text-align: center;
+}
+.cover-stat .num {
+  font-size: 28pt;
+  font-weight: 700;
+}
+.cover-stat .lbl {
+  font-size: 8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+.cover-badge {
+  background: #F59E0B;
+  color: #1A1A2E;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 11pt;
+}
+
+/* Page sections */
+.page {
+  padding: 15mm 0;
+  page-break-after: always;
+}
+.page:last-child {
+  page-break-after: auto;
+}
+
+/* TOC */
+.toc {
+  padding: 0 20mm;
+}
+.toc-title {
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.toc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+}
+.toc-row:hover {
+  color: var(--accent);
+}
+.toc-row .title {
+  font-weight: 500;
+}
+.toc-row .dots {
+  flex: 1;
+  margin: 0 8px;
+  border-bottom: 1px dotted var(--muted);
+}
+.toc-row .page-num {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Section headers */
+.section-header {
+  padding: 0 20mm;
+  margin-bottom: 20px;
+}
+.eyebrow {
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+h2 {
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.section-rule {
+  height: 3px;
+  background: var(--accent);
+  width: 50px;
+}
+
+/* Content blocks */
+.content {
+  padding: 0 20mm;
+}
+.lead {
+  font-size: 12pt;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* Week Cards */
+.week-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+.week-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.week-header h3 {
+  font-size: 13pt;
+  font-weight: 600;
+  margin: 0;
+}
+.week-phase {
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+.week-body {
+  padding: 15px 18px;
+}
+.week-focus {
+  font-size: 9.5pt;
+  color: var(--muted);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.week-focus strong {
+  color: var(--ink);
+}
+
+/* Daily Schedule Grid */
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.day-header {
+  font-size: 7.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-align: center;
+  padding: 4px;
+  font-weight: 600;
+}
+.day-content {
+  background: #F9FAFB;
+  border-radius: 4px;
+  padding: 6px;
+  min-height: 50px;
+  font-size: 8pt;
+  line-height: 1.4;
+}
+.day-content .time {
+  font-weight: 600;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Checklist */
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.checklist li {
+  padding: 6px 0;
+  padding-left: 24px;
+  position: relative;
+  font-size: 9.5pt;
+  border-bottom: 1px solid var(--rule);
+}
+.checklist li:last-child {
+  border-bottom: none;
+}
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+}
+
+/* Tips Box */
+.tip-box {
+  background: #FEF3C7;
+  border-left: 4px solid #F59E0B;
+  padding: 12px 15px;
+  border-radius: 0 6px 6px 0;
+  margin: 15px 20mm;
+}
+.tip-label {
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #92400E;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.tip-content {
+  font-size: 9.5pt;
+  color: #78350F;
+}
+
+/* Two Column Layout */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.col h4 {
+  font-size: 11pt;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--accent);
+}
+
+/* Progress Tracker */
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin: 15px 20mm;
+}
+.progress-week {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9pt;
+  font-weight: 600;
+}
+.progress-week.phase1 { background: #DBEAFE; color: #1E40AF; }
+.progress-week.phase2 { background: #D1FAE5; color: #065F46; }
+.progress-week.phase3 { background: #FEE2E2; color: #991B1B; }
+.progress-week.current { border: 3px solid var(--accent); }
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 0 20mm;
+  margin-bottom: 25px;
+}
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+}
+.kpi-card .value {
+  font-size: 24pt;
+  font-weight: 700;
+  color: var(--accent);
+}
+.kpi-card .label {
+  font-size: 9pt;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Practice Test Box */
+.practice-box {
+  background: linear-gradient(135deg, #2C4A7C 0%, #1E3A5F 100%);
+  color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 15px 20mm;
+}
+.practice-box h4 {
+  font-size: 12pt;
+  margin: 0 0 8px;
+}
+.practice-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.practice-box li {
+  font-size: 9.5pt;
+  margin-bottom: 4px;
+  opacity: 0.9;
+}
+
+/* Running Footer */
+.running-footer {
+  position: fixed;
+  bottom: 8mm;
+  left: 20mm;
+  right: 20mm;
+  font-size: 8pt;
+  color: var(--muted);
+  text-align: center;
+  border-top: 0.5pt solid var(--rule);
+  padding-top: 6px;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  margin: 15px 0;
+}
+.data-table th {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+}
+.data-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.data-table tr:nth-child(even) {
+  background: #F9FAFB;
+}
+
+/* Insight callout */
+.insight {
+  background: #EFF6FF;
+  border-left: 4px solid var(--accent);
+  padding: 12px 15px;
+  border-radius: 0 6px 6px 0;
+  margin: 15px 20mm;
+}
+.insight-label {
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* Resource List */
+.resource-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 20mm;
+}
+.resource-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.resource-list .icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11pt;
+  flex-shrink: 0;
+}
+.resource-list .info {
+  flex: 1;
+}
+.resource-list .title {
+  font-weight: 600;
+  font-size: 10pt;
+  margin-bottom: 2px;
+}
+.resource-list .desc {
+  font-size: 8.5pt;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<section class="cover">
+  <div class="cover-inner">
+    <div>
+      <span class="cover-tag">Academic Excellence Series</span>
+      <h1>SAT/ACT 12-Week Study Schedule</h1>
+      <p class="cover-subtitle">A comprehensive, day-by-day prep plan to maximize your test scores. Structured for both SAT and ACT preparation with proven strategies.</p>
+    </div>
+    <div class="cover-meta">
+      <div class="cover-stats">
+        <div class="cover-stat">
+          <div class="num">12</div>
+          <div class="lbl">Weeks</div>
+        </div>
+        <div class="cover-stat">
+          <div class="num">84</div>
+          <div class="lbl">Days</div>
+        </div>
+        <div class="cover-stat">
+          <div class="num">200+</div>
+          <div class="lbl">Hours</div>
+        </div>
+      </div>
+      <div class="cover-badge">v1.0 · 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section class="page">
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <a href="#overview" class="toc-row">
+      <span class="title">Overview & Getting Started</span>
+      <span class="dots"></span>
+      <span class="page-num">3</span>
+    </a>
+    <a href="#phase1" class="toc-row">
+      <span class="title">Phase 1: Foundation (Weeks 1-4)</span>
+      <span class="dots"></span>
+      <span class="page-num">4-7</span>
+    </a>
+    <a href="#phase2" class="toc-row">
+      <span class="title">Phase 2: Skill Building (Weeks 5-8)</span>
+      <span class="dots"></span>
+      <span class="page-num">8-11</span>
+    </a>
+    <a href="#phase3" class="toc-row">
+      <span class="title">Phase 3: Practice & Review (Weeks 9-12)</span>
+      <span class="dots"></span>
+      <span class="page-num">12-15</span>
+    </a>
+    <a href="#resources" class="toc-row">
+      <span class="title">Resources & Tips</span>
+      <span class="dots"></span>
+      <span class="page-num">16</span>
+    </a>
+  </div>
+  <div class="running-footer">SAT/ACT 12-Week Study Schedule · Page 2</div>
+</section>
+
+<!-- OVERVIEW PAGE -->
+<section class="page">
+  <div class="section-header">
+    <div class="eyebrow">Chapter 1</div>
+    <h2 id="overview">Overview & Getting Started</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="content">
+    <p class="lead">This 12-week study schedule is designed to help you systematically prepare for the SAT or ACT exam. Whether you're starting from scratch or refreshing your knowledge, this plan will guide you through structured daily practice.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="value">12</div>
+        <div class="label">Weeks Total</div>
+      </div>
+      <div class="kpi-card">
+        <div class="value">15-20h</div>
+        <div class="label">Per Week</div>
+      </div>
+      <div class="kpi-card">
+        <div class="value">3</div>
+        <div class="label">Practice Tests</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="col">
+        <h4>What You'll Achieve</h4>
+        <ul class="checklist">
+          <li>Master all test sections</li>
+          <li>Build time management skills</li>
+          <li>Learn proven strategies</li>
+          <li>Reduce test anxiety</li>
+          <li>Track your progress</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Before You Begin</h4>
+        <ul class="checklist">
+          <li>Take a diagnostic test</li>
+          <li>Gather study materials</li>
+          <li>Set realistic score goals</li>
+          <li>Block study time daily</li>
+          <li>Find a study space</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-grid">
+    <div class="progress-week phase1">W1</div>
+    <div class="progress-week phase1">W2</div>
+    <div class="progress-week phase1">W3</div>
+    <div class="progress-week phase1">W4</div>
+    <div class="progress-week phase2">W5</div>
+    <div class="progress-week phase2">W6</div>
+    <div class="progress-week phase2">W7</div>
+    <div class="progress-week phase2">W8</div>
+    <div class="progress-week phase3">W9</div>
+    <div class="progress-week phase3">W10</div>
+    <div class="progress-week phase3">W11</div>
+    <div class="progress-week phase3">W12</div>
+  </div>
+  <p style="text-align: center; font-size: 8.5pt; color: var(--muted); padding: 0 20mm;">
+    <span style="color: #1E40AF;">■</span> Foundation &nbsp;&nbsp;
+    <span style="color: #065F46;">■</span> Skill Building &nbsp;&nbsp;
+    <span style="color: #991B1B;">■</span> Practice & Review
+  </p>
+
+  <div class="running-footer">SAT/ACT 12-Week Study Schedule · Page 3</div>
+</section>
+
+<!-- PHASE 1: WEEKS 1-4 -->
+<section class="page">
+  <div class="section-header">
+    <div class="eyebrow">Phase 1</div>
+    <h2 id="phase1">Foundation Building · Weeks 1-4</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="content">
+    <div class="week-card">
+      <div class="week-header">
+        <h3>Week 1: Introduction & Diagnostic</h3>
+        <span class="week-phase">Phase 1</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Take diagnostic test, assess your current level, familiarize yourself with test format</div>
+        <div class="daily-grid">
+          <div class="day-header">Mon</div>
+          <div class="day-header">Tue</div>
+          <div class="day-header">Wed</div>
+          <div class="day-header">Thu</div>
+          <div class="day-header">Fri</div>
+          <div class="day-header">Sat</div>
+          <div class="day-header">Sun</div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Take full diagnostic SAT
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Review diagnostic results
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Reading strategies
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Grammar basics
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Math fundamentals
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Practice problems
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Week review
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header">
+        <h3>Week 2: Reading & Writing Basics</h3>
+        <span class="week-phase">Phase 1</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Build reading comprehension skills, learn grammar rules, practice evidence-based reading</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">2h</span>
+            Reading: main idea practice
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Grammar: punctuation rules
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Reading: inference skills
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Grammar: sentence structure
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Vocabulary building
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Mixed practice
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Flashcard review
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-label">Pro Tip</div>
+    <div class="tip-content">Read one article daily from quality publications like The New York Times or The Atlantic. This builds the reading stamina needed for test day.</div>
+  </div>
+
+  <div class="running-footer">SAT/ACT 12-Week Study Schedule · Page 4</div>
+</section>
+
+<section class="page">
+  <div class="section-header">
+    <div class="eyebrow">Phase 1 Continued</div>
+    <h2>Foundation Building · Weeks 3-4</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="content">
+    <div class="week-card">
+      <div class="week-header">
+        <h3>Week 3: Math Fundamentals</h3>
+        <span class="week-phase">Phase 1</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Master core math concepts: algebra, problem-solving, data analysis</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">2h</span>
+            Linear equations
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Systems of equations
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Inequalities
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Functions & graphs
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Ratios & proportions
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Mixed math practice
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Error review
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header">
+        <h3>Week 4: Advanced Math & Integration</h3>
+        <span class="week-phase">Phase 1</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Quadratic equations, polynomials, geometry basics, integrate all skills</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">2h</span>
+            Quadratic equations
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Polynomials
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Geometry: triangles
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Geometry: circles
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Statistics basics
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Full section practice
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Week assessment
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Key Insight</div>
+      Focus on understanding concepts, not just memorizing formulas. The SAT and ACT test your ability to apply mathematical reasoning in new contexts.
+    </div>
+  </div>
+
+  <div class="running-footer">SAT/ACT 12-Week Study Schedule · Page 5</div>
+</section>
+
+<!-- PHASE 2: WEEKS 5-8 -->
+<section class="page">
+  <div class="section-header">
+    <div class="eyebrow">Phase 2</div>
+    <h2 id="phase2">Skill Building · Weeks 5-8</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="content">
+    <div class="week-card">
+      <div class="week-header" style="background: #059669;">
+        <h3>Week 5: Strategy Development</h3>
+        <span class="week-phase">Phase 2</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Learn test-taking strategies, time management, process of elimination</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">2h</span>
+            Reading: passage strategy
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Writing: strategy approach
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Math: plugging in answers
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Math: back-solving
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Time management drills
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Strategy practice
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Strategy notes review
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" style="background: #059669;">
+        <h3>Week 6: Targeted Practice</h3>
+        <span class="week-phase">Phase 2</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Focus on your weakest areas identified from Phase 1</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">2h</span>
+            Weak area #1: Reading
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Weak area #2: Grammar
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Weak area #3: Math NoCalc
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Weak area #4: Math Calc
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Composite practice
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Mixed weak areas
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Progress assessment
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="practice-box">
+    <h4>First Practice Test</h4>
+    <ul>
+      <li>Take a full timed practice test this weekend (Week 6 or 7)</li>
+      <li>Simulate real test conditions: timing, no breaks except allowed</li>
+      <li>Review answers immediately after — don't wait</li>
+    </ul>
+  </div>
+
+  <div class="running-footer">SAT/ACT 12-Week Study Schedule · Page 6</div>
+</section>
+
+<section class="page">
+  <div class="section-header">
+    <div class="eyebrow">Phase 2 Continued</div>
+    <h2>Skill Building · Weeks 7-8</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="content">
+    <div class="week-card">
+      <div class="week-header" style="background: #059669;">
+        <h3>Week 7: Depth & Complexity</h3>
+        <span class="week-phase">Phase 2</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Tackle harder question types, complex passages, multi-step problems</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">2h</span>
+            Complex reading passages
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Advanced grammar
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Multi-step math
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Data interpretation
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Science reasoning (ACT)
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Mixed difficulty
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Error analysis
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" style="background: #059669;">
+        <h3>Week 8: Speed & Accuracy</h3>
+        <span class="week-phase">Phase 2</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Increase speed without sacrificing accuracy, build test stamina</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">2h</span>
+            Timed section drills
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Quick-read practice
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Mental math shortcuts
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Skip-guess strategy
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Stamina building
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Full practice section
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Week reflection
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-label">Pro Tip</div>
+      <div class="tip-content">If a question takes more than 90 seconds, mark it and move on. Better to complete the section and return than to run out of time.</div>
+    </div>
+  </div>
+
+  <div class="running-footer">SAT/ACT 12-Week Study Schedule · Page 7</div>
+</section>
+
+<!-- PHASE 3: WEEKS 9-12 -->
+<section class="page">
+  <div class="section-header">
+    <div class="eyebrow">Phase 3</div>
+    <h2 id="phase3">Practice & Review · Weeks 9-10</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="content">
+    <div class="week-card">
+      <div class="week-header" style="background: #DC2626;">
+        <h3>Week 9: Full Practice Test #2</h3>
+        <span class="week-phase">Phase 3</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Take second full practice test, detailed analysis, identify remaining gaps</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">2h</span>
+            Test review: Reading
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Test review: Writing
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Test review: Math
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Gap analysis
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Targeted remediation
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Remediation continues
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Practice test #2
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" style="background: #DC2626;">
+        <h3>Week 10: Intensive Review</h3>
+        <span class="week-phase">Phase 3</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Focus intensely on remaining weak points, master remaining question types</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Reading intensive
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Writing intensive
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Math intensive
+          </div>
+          <div class="day-content">
+            <span class="time">2.5h</span>
+            Essay prep (SAT) / Science (ACT)
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Vocabulary final push
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Formula review
+          </div>
+          <div class="day-content">
+            <span class="time">2h</span>
+            Mental prep
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="practice-box">
+    <h4>Practice Test Schedule</h4>
+    <ul>
+      <li><strong>Week 6-7:</strong> First full practice test</li>
+      <li><strong>Week 9:</strong> Second full practice test</li>
+      <li><strong>Week 12:</strong> Final practice test (final week)</li>
+    </ul>
+  </div>
+
+  <div class="running-footer">SAT/ACT 12-Week Study Schedule · Page 8</div>
+</section>
+
+<section class="page">
+  <div class="section-header">
+    <div class="eyebrow">Phase 3 Continued</div>
+    <h2>Practice & Review · Weeks 11-12</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="content">
+    <div class="week-card">
+      <div class="week-header" style="background: #DC2626;">
+        <h3>Week 11: Final Preparation</h3>
+        <span class="week-phase">Phase 3</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Light review, strategy refinement, test-day logistics preparation</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Light review
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Strategy recap
+          </div>
+          <div class="day-content">
+            <span class="time">1.5h</span>
+            Formula refresh
+          </div>
+          <div class="day-content">
+            <span class="time">1h</span>
+            Test logistics
+          </div>
+          <div class="day-content">
+            <span class="time">1h</span>
+            Mental prep
+          </div>
+          <div class="day-content">
+            <span class="time">1h</span>
+            Early bedtime prep
+          </div>
+          <div class="day-content">
+            <span class="time">1h</span>
+            Relaxation
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" style="background: #DC2626;">
+        <h3>Week 12: Test Week</h3>
+        <span class="week-phase">Phase 3</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus"><strong>Focus:</strong> Final practice test (Saturday), light review, maximum rest, test-day readiness</div>
+        <div class="daily-grid">
+          <div class="day-content">
+            <span class="time">1h</span>
+            Light review only
+          </div>
+          <div class="day-content">
+            <span class="time">1h</span>
+            Strategy notes
+          </div>
+          <div class="day-content">
+            <span class="time">1h</span>
+            Formula card review
+          </div>
+          <div class="day-content">
+            <span class="time">30m</span>
+            Final tips review
+          </div>
+          <div class="day-content">
+            <span class="time">—</span>
+            Rest & prep
+          </div>
+          <div class="day-content">
+            <span class="time">4h</span>
+            FINAL PRACTICE TEST
+          </div>
+          <div class="day-content">
+            <span class="time">—</span>
+            Rest & recovery
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Test Day Checklist</div>
+      Bring: Photo ID, calculator (SAT), pencils, snacks, water, watch. Know your test center location and arrive 30 minutes early.
+    </div>
+  </div>
+
+  <div class="running-footer">SAT/ACT 12-Week Study Schedule · Page 9</div>
+</section>
+
+<!-- RESOURCES PAGE -->
+<section class="page">
+  <div class="section-header">
+    <div class="eyebrow">Resources</div>
+    <h2 id="resources">Study Resources & Tips</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <ul class="resource-list">
+    <li>
+      <div class="icon">1</div>
+      <div class="info">
+        <div class="title">Khan Academy (Official SAT Partner)</div>
+        <div class="desc">Free personalized SAT practice. Link to your College Board account for tailored study plan based on your PSAT scores.</div>
+      </div>
+    </li>
+    <li>
+      <div class="icon">2</div>
+      <div class="info">
+        <div class="title">Official SAT Practice Tests</div>
+        <div class="desc">College Board releases 8+ full-length practice tests. Download from collegeboard.org — these are the most accurate simulations.</div>
+      </div>
+    </li>
+    <li>
+      <div class="icon">3</div>
+      <div class="info">
+        <div class="title">Official ACT Practice Tests</div>
+        <div class="desc">ACT, Inc. provides free practice tests at act.org. Essential for ACT preparation. Take at least 3 full-length tests.</div>
+      </div>
+    </li>
+    <li>
+      <div class="icon">4</div>
+      <div class="info">
+        <div class="title">IvyPanda Reading List</div>
+        <div class="desc">Daily reading practice from quality sources. Build reading stamina with diverse topics: science, history, literature, social issues.</div>
+      </div>
+    </li>
+    <li>
+      <div class="icon">5</div>
+      <div class="info">
+        <div class="title">MathPapa & Desmos</div>
+        <div class="desc">Free algebra calculators and graphing tools. Use for verification, not substitution — understand the process, not just the answer.</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="content">
+    <h4 style="font-size: 12pt; margin: 20px 0 12px; color: var(--accent);">Key Formulas to Master</h4>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th>Formula</th>
+          <th>Application</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Slope</td>
+          <td>m = (y2-y1)/(x2-x1)</td>
+          <td>Line equations</td>
+        </tr>
+        <tr>
+          <td>Pythagorean</td>
+          <td>a² + b² = c²</td>
+          <td>Right triangles</td>
+        </tr>
+        <tr>
+          <td>Quadratic</td>
+          <td>x = (-b ± √(b²-4ac))/2a</td>
+          <td>Polynomial roots</td>
+        </tr>
+        <tr>
+          <td>Circle Area</td>
+          <td>A = πr²</td>
+          <td>Geometry problems</td>
+        </tr>
+        <tr>
+          <td>Probability</td>
+          <td>P = favorable/total</td>
+          <td>Statistics section</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-label">Final Reminder</div>
+    <div class="tip-content">Trust your preparation. You have put in the work. Read questions carefully, manage your time wisely, and do your best. Good luck!</div>
+  </div>
+
+  <div class="running-footer">SAT/ACT 12-Week Study Schedule · Page 10</div>
+</section>
+
+</body>
+</html>

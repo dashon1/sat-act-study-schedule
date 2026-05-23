@@ -1,0 +1,46 @@
+Quiz_ID,Question,Answer_A,Answer_B,Answer_C,Answer_D,Correct_Answer,Topic,Difficulty
+Q001,What is the main purpose of the first paragraph?,To introduce the topic,To provide evidence,To conclude the argument,To contrast previous ideas,A,Reading,Easy
+Q002,The author's tone can best be described as...,Angry,Objective,Humorous,Melancholy,B,Reading,Easy
+Q003,Which sentence best summarizes the passage?,People value tradition,Technology changes rapidly,Education is important,Climate affects behavior,C,Reading,Medium
+Q004,The phrase "in light of" most nearly means...,Because of,Instead of,In addition to,In spite of,A,Reading,Medium
+Q005,What can be inferred about the author's viewpoint?,They oppose all change,They support innovation,They are undecided,They prefer the past,B,Reading,Hard
+Q006,A central theme of the passage is...,Individual achievement,Collective progress,Technological dependence,Natural adaptation,D,Reading,Hard
+Q007,Which evidence BEST supports the main claim?,Statistical data,Expert testimony,Personal anecdote,Historical precedent,A,Reading,Medium
+Q008,The passage primarily uses which rhetorical device?,Metaphor,Analogy,Repetition,Hyperbole,B,Reading,Medium
+Q009,What is the likely meaning of "ameliorate"?,To worsen,To improve,To ignore,To delay,B,Vocabulary,Easy
+Q010,Choose the word that most closely matches "ubiquitous".,Rare,Common,Hidden,Complex,B,Vocabulary,Easy
+Q011,"Perspicacious" most nearly means...,Slow,Quick-thinking,Angry,Confused,B,Vocabulary,Medium
+Q012,Which word is an antonym of "laconic"?,Brief,Verbose,Clear,Silent,B,Vocabulary,Medium
+Q013,The word "enigma" in context suggests...,A solution,A mystery,A fact,An error,B,Vocabulary,Easy
+Q014,"Benevolent" is closest in meaning to...,Cruel,Kind,Indifferent,Hostile,B,Vocabulary,Easy
+Q015,Which sentence correctly uses "pragmatic"?,The pragmatic failed completely,He took a pragmatic approach,She was very pragmaticist,A pragmatic decision was,B,Vocabulary,Medium
+Q016,Solve for x: 2x + 5 = 15,x = 5,x = 10,x = 7.5,x = 20,A,Math,Easy
+Q017,What is the slope of the line y = 3x - 7?,3,-7,10,-3,A,Math,Easy
+Q018,If a triangle has sides 3, 4, and 5, it is...,Equilateral,Isosceles,Right,Scalene,C,Math,Easy
+Q019,Simplify: (x²)(x³) =?,x⁵,x⁶,x⁸,x⁵⁰,A,Math,Easy
+Q020,What is 25% of 80?,20,16,25,40,A,Math,Easy
+Q021,Solve: |x - 3| = 7,x = 10 or -4,x = 10,x = -4,x = 4 or 10,A,Math,Medium
+Q022,A circle has radius 6. Area = ?,12π,36π,6π,18π,B,Math,Medium
+Q023,Factor: x² - 9,(x-3)(x+3),(x-9)(x+1),(x-3)²,(x+3)²,A,Math,Medium
+Q024,If f(x) = 2x + 1, find f(3),7,5,6,8,A,Math,Easy
+Q025,What is the area of a rectangle with length 8 and width 5?,40,13,28,25,A,Math,Easy
+Q026,Which is the correct possessive form?,The dog's tail,The dogs' tail,The dogs tail,The dog tail,A,Grammar,Easy
+Q027,Choose the sentence with correct subject-verb agreement.,Each of the students are present.,Each of the students is present.,Each of the students were present.,Each of the students be present.,B,Grammar,Easy
+Q028,Identify the correctly punctuated sentence:,She went home however she was tired.,She went home; however, she was tired.,She went home, however she was tired.,She went home however, she was tired.,B,Grammar,Medium
+Q029,Which word is an adverb?,Quick,Slowly,Beautiful,Happy,B,Grammar,Easy
+Q030,Select the sentence with no errors:,Their going to the store.,They're going to the store.,There going to the store.,Theyre going to the store.,B,Grammar,Easy
+Q031,The effect was profound; therefore, we changed our approach. This is a...,Simple sentence,Compound sentence,Complex sentence,Compound-complex,B,Grammar,Medium
+Q032,Choose the correct word: Neither the teacher NOR the students (was/were) ready.,Was,Were,Is,Be,B,Grammar,Medium
+Q033,Identify the main verb: She has been studying for hours.,Has,Has been,Studying,Been,C,Grammar,Medium
+Q034,Which sentence uses "affect" correctly?,The weather will affect my mood.,His affect was neutral.,The affect of the medicine was positive.,Affect is important.,A,Grammar,Hard
+Q035,What is the probability of rolling an even number on a fair die?,1/6,1/3,1/2,2/3,C,Math,Easy
+Q036,In a class of 30 students, 60% are girls. How many are boys?,12,18,15,20,B,Math,Easy
+Q037,A car travels 120 miles in 2 hours. Speed = ?,40 mph,60 mph,120 mph,240 mph,B,Math,Easy
+Q038,What comes next: 2, 4, 8, 16,...?,18,20,24,32,D,Math,Easy
+Q039,If 3x = 12, what is 2x + 1?,7,9,8,5,B,Math,Easy
+Q040,Find the mean of: 5, 10, 15, 20,10,12.5,15,7.5,A,Math,Medium
+Q041,Which author wrote "The Great Gatsby"?,Ernest Hemingway,F. Scott Fitzgerald,John Steinbeck,Mark Twain,B,Literature,Easy
+Q042,The SAT Critical Reading section tests...,Vocabulary and reading comprehension,Mathematical reasoning,Writing skills,Science knowledge,A,Test Info,Easy
+Q043,How many questions are on the SAT Math section?,44,58,44 with calculator,38,C,Test Info,Medium
+Q044,What is the maximum time allowed for the SAT?,3 hours,3 hours 15 minutes,4 hours,2 hours 45 minutes,B,Test Info,Medium
+Q045,On the ACT, the optional Writing section adds...,20 minutes,30 minutes,40 minutes,60 minutes,C,Test Info,Medium
